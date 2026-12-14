@@ -163,10 +163,6 @@
       border-color: var(--gold-light);
     }
 
-    input[type="date"]::-webkit-calendar-picker-indicator {
-      filter: invert(0.85) sepia(1) saturate(2) hue-rotate(10deg);
-    }
-
     /* Ítems de Estrellas */
     .item-calificacion {
       background: rgba(7, 15, 30, 0.55);
@@ -540,7 +536,7 @@
 
       <div class="campo-grupo">
         <label>Fecha de Cumpleaños *</label>
-        <input type="date" id="inp-cumple">
+        <input type="text" id="inp-cumple" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa">
       </div>
 
       <div class="campo-grupo">
@@ -719,21 +715,55 @@
       });
     });
 
+    // Auto-formato dd/mm/aaaa mientras escribe
+    document.getElementById("inp-cumple").addEventListener("input", function (e) {
+      let v = e.target.value.replace(/\D/g, "").slice(0, 8);
+      if (v.length >= 5) {
+        e.target.value = `${v.slice(0, 2)}/${v.slice(2, 4)}/${v.slice(4)}`;
+      } else if (v.length >= 3) {
+        e.target.value = `${v.slice(0, 2)}/${v.slice(2)}`;
+      } else {
+        e.target.value = v;
+      }
+    });
+
     function irAPaso2() {
       const nombre = document.getElementById("inp-nombre").value.trim();
-      const cumple = document.getElementById("inp-cumple").value;
+      const cumpleTexto = document.getElementById("inp-cumple").value.trim();
       const telefono = document.getElementById("inp-telefono").value.trim();
       const email = document.getElementById("inp-email").value.trim();
       const errorEl = document.getElementById("error-paso1");
 
-      if (!nombre || !cumple || !telefono || !email) {
+      if (!nombre || !cumpleTexto || !telefono || !email) {
+        errorEl.innerText = "Por favor completá todos tus datos para continuar.";
+        errorEl.style.display = "block";
+        return;
+      }
+
+      // Validar formato dd/mm/aaaa y fecha real
+      const partes = cumpleTexto.split("/");
+      const dia = Number(partes[0]);
+      const mes = Number(partes[1]);
+      const anio = Number(partes[2]);
+      const fechaCheck = new Date(anio, mes - 1, dia);
+
+      if (
+        partes.length !== 3 ||
+        cumpleTexto.length !== 10 ||
+        anio < 1920 ||
+        anio > new Date().getFullYear() ||
+        fechaCheck.getFullYear() !== anio ||
+        fechaCheck.getMonth() !== mes - 1 ||
+        fechaCheck.getDate() !== dia
+      ) {
+        errorEl.innerText = "Ingresá una fecha válida en formato dd/mm/aaaa (ej: 15/08/1990).";
         errorEl.style.display = "block";
         return;
       }
 
       errorEl.style.display = "none";
       datosCliente.nombre = nombre;
-      datosCliente.cumple = cumple;
+      datosCliente.cumple = `${anio}-${String(mes).padStart(2, "0")}-${String(dia).padStart(2, "0")}`;
       datosCliente.telefono = telefono;
       datosCliente.email = email;
 
