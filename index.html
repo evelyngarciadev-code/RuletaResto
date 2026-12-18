@@ -2,30 +2,28 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>Experiencia Gastronómica | Howard Johnson Plaza Villa Carlos Paz</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#004A97">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Recreación HJ">
+  <title>Recreación | Howard Johnson Plaza Villa Carlos Paz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <style>
     :root {
-      /* =========================================================
-         CONTROLES RÁPIDOS DE HOWIE (Tus medidas exactas)
-         ========================================================= */
-      --ala-ancho: 300px;        /* Tamaño del ala */
-      --ala-arriba: -169px;      /* Más negativo = sube / Menos negativo = baja */
-      --ala-horizontal: -50%;    /* -50% es centro exacto (-45% derecha / -55% izquierda) */
-
-      --howie-ancho: 310px;      /* Tamaño del cuerpo de Howie atrás */
-      --howie-arriba: -56px;     /* Qué tanto se asoma detrás de la ruleta */
-
-      /* Colores de marca */
-      --navy-deep: #091326;
-      --navy-mid: #122342;
-      --navy-light: #1c3561;
-      --gold-light: #f6e29c;
-      --gold-mid: #ea8b38;
-      --gold-dark: #997415;
-      --cream: #faf8f5;
+      --hj-blue: #004A97;
+      --hj-blue-dark: #003166;
+      --hj-orange: #F57C00;
+      --hj-orange-light: #FFF3E0;
+      --bg-app: #F3F6FA;
+      --card-bg: #FFFFFF;
+      --text-main: #1E293B;
+      --text-muted: #64748B;
+      --success: #16A34A;
+      --danger: #DC2626;
     }
 
     * {
@@ -36,1070 +34,1798 @@
     }
 
     body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      padding-bottom: 85px;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background:
-        radial-gradient(circle at 50% 25%, rgba(212, 175, 55, 0.12) 0%, transparent 55%),
-        radial-gradient(circle at center, #142749 0%, #070f1e 100%);
-      color: var(--cream);
-      font-family: 'Montserrat', sans-serif;
-      overflow-x: hidden;
-      padding: 24px 16px;
     }
 
-    .header-marca {
-      text-align: center;
-      margin-bottom: 18px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .header-marca span {
-      display: block;
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--gold-light);
-      opacity: 0.85;
-      margin-bottom: 4px;
-    }
-
-    .header-marca h1 {
-      font-family: 'Cinzel', serif;
-      font-size: 20px;
-      font-weight: 700;
-      color: #ffffff;
-      letter-spacing: 3px;
-    }
-
-    .seccion-oculta {
-      display: none !important;
-    }
-
-    /* ================= TARJETAS DE ENCUESTA (PASOS 1 Y 2) ================= */
-    .contenedor-encuesta {
-      width: 100%;
-      max-width: 430px;
-      z-index: 10;
-    }
-
-    .card-elegante {
-      background: linear-gradient(165deg, #132647 0%, #091326 100%);
-      border: 1.5px solid rgba(212, 175, 55, 0.55);
-      border-radius: 18px;
-      padding: 26px 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
-      animation: fadeIn 0.35s ease;
-    }
-
-    .paso-indicador {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .dot {
-      width: 30px;
-      height: 4px;
-      border-radius: 4px;
-      background: rgba(255, 255, 255, 0.15);
-      transition: background 0.3s;
-    }
-
-    .dot.activo {
-      background: var(--gold-light);
-    }
-
-    .card-titulo {
-      font-family: 'Cinzel', serif;
-      font-size: 18px;
-      text-align: center;
-      color: var(--gold-light);
-      margin-bottom: 8px;
-      letter-spacing: 1px;
-    }
-
-    .intro-texto {
-      text-align: center;
-      font-size: 13px;
-      color: #d6dde8;
-      line-height: 1.5;
-      margin-bottom: 20px;
-    }
-
-    .campo-grupo {
-      margin-bottom: 14px;
-    }
-
-    .campo-grupo label {
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--gold-light);
-      margin-bottom: 6px;
-    }
-
-    .campo-grupo input,
-    .campo-grupo textarea {
-      width: 100%;
-      background: rgba(7, 15, 30, 0.75);
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      border-radius: 12px;
-      padding: 12px 14px;
-      color: #ffffff;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 14px;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .campo-grupo input:focus,
-    .campo-grupo textarea:focus {
-      border-color: var(--gold-light);
-    }
-
-    /* Ítems de Estrellas */
-    .item-calificacion {
-      background: rgba(7, 15, 30, 0.55);
-      border: 1px solid rgba(212, 175, 55, 0.22);
-      border-radius: 12px;
-      padding: 11px 14px;
-      margin-bottom: 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .item-titulo {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--cream);
-      margin-bottom: 4px;
-      text-align: center;
-    }
-
-    .estrellas-row {
-      display: flex;
-      gap: 10px;
-    }
-
-    .estrella {
-      font-size: 27px;
-      color: rgba(255, 255, 255, 0.2);
-      cursor: pointer;
-      transition: transform 0.15s, color 0.15s;
-      user-select: none;
-    }
-
-    .estrella.seleccionada {
-      color: #f6e29c;
-      text-shadow: 0 0 10px rgba(246, 226, 156, 0.55);
-    }
-
-    .estrella:active {
-      transform: scale(1.25);
-    }
-
-    .error-msg {
-      color: #ff8585;
-      font-size: 12px;
-      text-align: center;
-      margin-bottom: 12px;
-      display: none;
-    }
-
-    .btn-dorado {
-      background: linear-gradient(135deg, #e5c465 0%, #b88d21 100%);
-      color: #091326;
-      border: none;
-      padding: 14px 28px;
-      font-size: 13px;
-      font-weight: 700;
-      border-radius: 50px;
-      cursor: pointer;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      transition: all 0.2s ease;
-      width: 100%;
-      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.3);
-      margin-top: 6px;
-    }
-
-    .btn-dorado:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.08);
-    }
-
-    .btn-volver {
-      background: transparent;
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      color: var(--gold-light);
-      padding: 10px;
-      font-size: 11px;
-      margin-top: 10px;
-      box-shadow: none;
-    }
-
-    /* ================= ESCENARIO RULETA (PASO 3 - TU DISEÑO EXACTO) ================= */
-    .escenario-ruleta {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding-top: 150px;
-      animation: fadeIn 0.4s ease;
-    }
-
-    .saludo-ruleta {
-      font-size: 13px;
-      color: var(--gold-light);
-      margin-bottom: 14px;
-      text-align: center;
-      letter-spacing: 0.5px;
-    }
-
-    .ruleta-wrapper {
-      position: relative;
-      width: 360px;
-      height: 360px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .howie-contenedor {
-      position: absolute;
-      bottom: calc(100% + var(--howie-arriba));
-      left: 50%;
-      transform: translateX(-50%);
-      width: var(--howie-ancho);
-      z-index: 1;
-      pointer-events: none;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .howie-cuerpo {
-      position: relative;
-      width: 100%;
-      height: auto;
-      z-index: 2;
-      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
-    }
-
-    .bisel-exterior {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      padding: 12px;
-      background: linear-gradient(135deg, #f6e29c 0%, #f7a055 35%, #7d5c0c 65%, #f3dc91 100%);
-      box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.75),
-        0 0 35px rgba(212, 175, 55, 0.2),
-        inset 0 2px 4px rgba(255, 255, 255, 0.6);
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .bisel-interior {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      padding: 4px;
-      background: #081122;
-      box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.85);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    canvas#ruleta {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      display: block;
-    }
-
-    .howie-ala {
-      position: absolute;
-      top: var(--ala-arriba);
-      left: 50%;
-      transform: translateX(var(--ala-horizontal));
-      width: var(--ala-ancho);
-      max-width: none;
-      height: auto;
-      z-index: 4;
-      pointer-events: none;
-      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.65));
-      transform-origin: top center;
-      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .howie-ala.tick {
-      transform: translateX(var(--ala-horizontal)) rotate(-2deg);
-    }
-
-    .btn-girar {
-      position: absolute;
-      z-index: 5;
-      width: 82px;
-      height: 82px;
-      border-radius: 50%;
-      border: 2px solid var(--gold-light);
-      background: radial-gradient(circle at 30% 30%, #244275 0%, #0b172e 85%);
-      color: var(--gold-light);
-      font-family: 'Cinzel', serif;
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: 1.5px;
-      cursor: pointer;
-      box-shadow:
-        0 0 0 5px rgba(212, 175, 55, 0.25),
-        0 8px 20px rgba(0, 0, 0, 0.7),
-        inset 0 1px 3px rgba(255, 255, 255, 0.35);
-      transition: all 0.25s ease;
-      text-transform: uppercase;
-    }
-
-    .btn-girar:hover:not(:disabled) {
-      transform: scale(1.06);
-      color: #ffffff;
-      border-color: #ffffff;
-      box-shadow:
-        0 0 0 6px rgba(212, 175, 55, 0.4),
-        0 10px 25px rgba(212, 175, 55, 0.35);
-    }
-
-    .btn-girar:disabled {
-      opacity: 0.7;
-      cursor: not-allowed;
-    }
-
-    /* ================= MODAL PREMIO + GOOGLE REVIEWS ================= */
-    .modal-overlay {
+    /* ================= LOGIN OVERLAY ================= */
+    #login-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(5, 11, 24, 0.88);
-      backdrop-filter: blur(6px);
-      display: none;
+      background: linear-gradient(155deg, var(--hj-blue) 0%, var(--hj-blue-dark) 100%);
+      z-index: 1000;
+      display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 100;
       padding: 20px;
     }
 
-    .modal-overlay.activo {
-      display: flex;
-      animation: fadeIn 0.3s ease forwards;
+    .login-card {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      border-top: 6px solid var(--hj-orange);
+      animation: popIn 0.4s ease;
     }
 
-    .modal-card {
+    .howie-avatar {
+      width: 96px;
+      height: 96px;
+      margin: -65px auto 10px auto;
+      background: #FFFFFF;
+      border-radius: 50%;
+      padding: 6px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: floatHowie 3s ease-in-out infinite;
+    }
+
+    .howie-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    @keyframes floatHowie {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(3deg); }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .login-card h1 {
+      font-size: 21px;
+      color: var(--hj-blue);
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .login-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* ================= ALERTA MODAL CENTRAL ================= */
+    #modal-alerta-central {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 950;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    #modal-alerta-central.abierto { display: flex; }
+
+    .alerta-card-central {
       position: relative;
-      background: linear-gradient(165deg, #132647 0%, #091326 100%);
-      color: #ffffff;
+      background: #FFFFFF;
       width: 100%;
       max-width: 380px;
-      border-radius: 18px;
-      padding: 32px 24px;
+      border-radius: 24px;
+      padding: 28px 22px 24px 22px;
       text-align: center;
-      border: 1.5px solid rgba(212, 175, 55, 0.65);
-      box-shadow:
-        0 25px 60px rgba(0, 0, 0, 0.8),
-        0 0 30px rgba(212, 175, 55, 0.15);
-      animation: popUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      border-top: 6px solid var(--danger);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+      animation: popIn 0.3s ease;
     }
 
-    .modal-subtitulo {
-      font-size: 11px;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--gold-light);
-      margin-bottom: 8px;
-      opacity: 0.9;
-    }
-
-    .modal-titulo {
-      font-family: 'Cinzel', serif;
-      font-size: 23px;
+    .btn-cerrar-alerta {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #F1F5F9;
+      color: var(--text-main);
+      font-size: 16px;
       font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 16px;
-      letter-spacing: 1px;
+      cursor: pointer;
     }
 
-    .modal-premio {
-      font-size: 22px;
-      font-weight: 600;
-      color: var(--gold-light);
-      background: rgba(255, 255, 255, 0.04);
-      padding: 16px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-      border: 1px solid rgba(212, 175, 55, 0.4);
+    /* ================= HEADER ================= */
+    header {
+      background: linear-gradient(135deg, var(--hj-blue) 0%, var(--hj-blue-dark) 100%);
+      color: #FFFFFF;
+      padding: 16px 18px 18px 18px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 4px 15px rgba(0, 74, 151, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-saludo small {
+      display: block;
+      font-size: 10px;
+      opacity: 0.85;
       letter-spacing: 0.5px;
     }
 
-    .nota-canje {
-      font-size: 12px;
-      color: #cfd8e3;
-      margin-bottom: 16px;
-    }
-
-    /* Bloque condicional para reseña de Google (>= 4 estrellas) */
-    .caja-google {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(246, 226, 156, 0.35);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 16px;
-    }
-
-    .caja-google p {
-      font-size: 12px;
-      color: #e8edf5;
-      line-height: 1.5;
-      margin-bottom: 10px;
-    }
-
-    .btn-google {
-      display: block;
-      width: 100%;
-      background: #ffffff;
-      color: #091326;
-      text-decoration: none;
+    .header-saludo h2 {
+      font-size: 16px;
       font-weight: 700;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      padding: 12px 16px;
-      border-radius: 50px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .header-acciones {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .btn-header {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      border-radius: 12px;
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* ================= TABS DÍAS ================= */
+    .dias-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 14px 14px 8px 14px;
+      scrollbar-width: none;
+    }
+    .dias-scroll::-webkit-scrollbar { display: none; }
+
+    .dia-pill {
+      background: #FFFFFF;
+      color: var(--text-muted);
+      border: 1.5px solid #E2E8F0;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .dia-pill.activo {
+      background: var(--hj-orange);
+      color: #FFFFFF;
+      border-color: var(--hj-orange);
+      box-shadow: 0 4px 10px rgba(245, 124, 0, 0.3);
+    }
+
+    /* ================= CONTENEDORES & TARJETAS MINIMALISTAS ================= */
+    .contenedor {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 8px 14px;
+    }
+
+    .seccion { display: none; }
+    .seccion.activa { display: block; }
+
+    .crono-item-simple {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+      border-left: 5px solid var(--hj-blue);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
       transition: transform 0.15s;
     }
 
-    .btn-google:hover {
-      transform: translateY(-1px);
+    .crono-item-simple:active { transform: scale(0.985); }
+    .crono-item-simple.suspendida {
+      border-left-color: var(--danger);
+      opacity: 0.7;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
+    .crono-izq {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
-    @keyframes popUp {
-      from { transform: scale(0.92) translateY(10px); opacity: 0; }
-      to { transform: scale(1) translateY(0); opacity: 1; }
+    .act-hora {
+      background: #E0F2FE;
+      color: var(--hj-blue);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
     }
 
-    @media (max-width: 420px) {
-      .escenario-ruleta {
-        padding-top: 165px;
-      }
-      .ruleta-wrapper {
-        width: 305px;
-        height: 305px;
-      }
+    .act-titulo-simple {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
     }
+
+    .crono-flecha {
+      color: var(--hj-orange);
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .act-card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      border-left: 5px solid var(--hj-blue);
+    }
+
+    .act-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 20px;
+    }
+    .badge-libre { background: #DCFCE7; color: #166534; }
+    .badge-cupo { background: var(--hj-orange-light); color: #C2410C; }
+    .badge-lleno { background: #FEE2E2; color: #991B1B; }
+    .badge-paga { background: #FEF9C3; color: #854D0E; margin-left: 4px; }
+
+    .act-titulo {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    /* ================= FORMULARIOS & BOTONES ================= */
+    .input-group {
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--hj-blue);
+      margin-bottom: 4px;
+    }
+
+    input[type="text"], input[type="tel"], input[type="number"], input[type="time"], input[type="url"], input[type="password"], select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 12px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      outline: none;
+      background: #FFFFFF;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--hj-orange);
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--hj-orange);
+      cursor: pointer;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 14px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--hj-orange); color: #FFFFFF; box-shadow: 0 4px 12px rgba(245, 124, 0, 0.3); }
+    .btn-blue { background: var(--hj-blue); color: #FFFFFF; }
+    .btn-outline { background: transparent; border: 1.5px solid #CBD5E1; color: var(--text-main); }
+    .btn-danger { background: #FEE2E2; color: var(--danger); }
+    .btn-success { background: var(--success); color: #FFFFFF; }
+    .btn-sm { padding: 8px 12px; font-size: 12px; border-radius: 10px; width: auto; }
+
+    /* ================= MODAL DETALLE ACTIVIDAD ================= */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(3px);
+      z-index: 500;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-bg.abierto { display: flex; }
+
+    .modal-sheet {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
+      padding: 22px 20px 30px 20px;
+      animation: slideUp 0.28s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .item-stock-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #F8FAFC;
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      border: 1px solid #E2E8F0;
+    }
+
+    .persona-dni-box {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+
+    /* ================= BOTTOM NAV ================= */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #FFFFFF;
+      border-top: 1px solid #E2E8F0;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px 10px 4px;
+      z-index: 200;
+      box-shadow: 0 -4px 15px rgba(0,0,0,0.05);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .nav-btn span.ico { font-size: 20px; }
+    .nav-btn.activo { color: var(--hj-blue); }
+    .nav-btn.activo span.ico { transform: scale(1.12); }
+
+    /* ================= PANEL STAFF ================= */
+    .staff-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+    .staff-tab {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid #CBD5E1;
+      background: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .staff-tab.activo {
+      background: var(--hj-blue);
+      color: #fff;
+      border-color: var(--hj-blue);
+    }
+
+    .guia-envio-box {
+      background: #ECFDF5;
+      border: 1.5px solid #10B981;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .oculto { display: none !important; }
   </style>
 </head>
 <body>
 
-  <div class="header-marca">
-    <span>Howard Johnson Plaza</span>
-    <h1>Villa Carlos Paz</h1>
-  </div>
-
-  <!-- ================= PASO 1: DATOS DEL CLIENTE ================= -->
-  <div id="paso-1" class="contenedor-encuesta">
-    <div class="card-elegante">
-      <div class="paso-indicador">
-        <div class="dot activo"></div>
-        <div class="dot"></div>
-        <div class="dot"></div>
+  <!-- ================= 1. PANTALLA DE INGRESO HUÉSPED ================= -->
+  <div id="login-overlay">
+    <div class="login-card">
+      <div class="howie-avatar">
+        <img src="img/howie.png" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3069/3069172.png'" alt="Howie">
       </div>
-      <h2 class="card-titulo">Tu Experiencia en el Restó</h2>
-      <p class="intro-texto">Completá tus datos para calificar tu visita, recibir invitaciones exclusivas y girar nuestra ruleta de obsequios.</p>
+      <h1>¡Hola! Soy Howie 🦉</h1>
+      <p>Ingresá tus datos una sola vez para ver el cronograma, anotarte a actividades y descargar tus fotos.</p>
 
-      <div class="campo-grupo">
-        <label>Nombre y Apellido *</label>
-        <input type="text" id="inp-nombre" placeholder="Ej: Sofía Martínez">
+      <div class="input-group">
+        <label>Nombre y Apellido</label>
+        <input type="text" id="log-nombre" placeholder="Ej: Familia González / Laura">
       </div>
-
-      <div class="campo-grupo">
-        <label>Fecha de Cumpleaños *</label>
-        <input type="text" id="inp-cumple" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa">
+      <div class="input-group">
+        <label>N° de Habitación</label>
+        <input type="text" id="log-hab" placeholder="Ej: 204">
+      </div>
+      <div class="input-group">
+        <label>WhatsApp (para avisos y recordatorios)</label>
+        <input type="tel" id="log-wa" placeholder="Ej: 3541 123456">
       </div>
 
-      <div class="campo-grupo">
-        <label>Teléfono / WhatsApp *</label>
-        <input type="tel" id="inp-telefono" placeholder="Ej: 3541 123456">
-      </div>
-
-      <div class="campo-grupo">
-        <label>Correo Electrónico *</label>
-        <input type="email" id="inp-email" placeholder="Ej: sofia@email.com">
-      </div>
-
-      <div id="error-paso1" class="error-msg">Por favor completá todos tus datos para continuar.</div>
-      <button class="btn-dorado" onclick="irAPaso2()">Continuar a Calificar</button>
+      <button class="btn btn-primary" onclick="ingresarApp()">Entrar a Recreación</button>
     </div>
   </div>
 
-  <!-- ================= PASO 2: CALIFICACIÓN CON ESTRELLAS ================= -->
-  <div id="paso-2" class="contenedor-encuesta seccion-oculta">
-    <div class="card-elegante">
-      <div class="paso-indicador">
-        <div class="dot activo"></div>
-        <div class="dot activo"></div>
-        <div class="dot"></div>
-      </div>
-      <h2 class="card-titulo">Calificá tu Visita</h2>
-      <p class="intro-texto">Seleccioná de 1 a 5 estrellas en cada aspecto para habilitar la ruleta.</p>
-
-      <div class="item-calificacion" data-categoria="atencion">
-        <div class="item-titulo">Atención del Personal</div>
-        <div class="estrellas-row">
-          <span class="estrella" data-val="1">★</span>
-          <span class="estrella" data-val="2">★</span>
-          <span class="estrella" data-val="3">★</span>
-          <span class="estrella" data-val="4">★</span>
-          <span class="estrella" data-val="5">★</span>
-        </div>
-      </div>
-
-      <div class="item-calificacion" data-categoria="comida">
-        <div class="item-titulo">Calidad de Comida</div>
-        <div class="estrellas-row">
-          <span class="estrella" data-val="1">★</span>
-          <span class="estrella" data-val="2">★</span>
-          <span class="estrella" data-val="3">★</span>
-          <span class="estrella" data-val="4">★</span>
-          <span class="estrella" data-val="5">★</span>
-        </div>
-      </div>
-
-      <div class="item-calificacion" data-categoria="tiempo">
-        <div class="item-titulo">Tiempo de Servicio</div>
-        <div class="estrellas-row">
-          <span class="estrella" data-val="1">★</span>
-          <span class="estrella" data-val="2">★</span>
-          <span class="estrella" data-val="3">★</span>
-          <span class="estrella" data-val="4">★</span>
-          <span class="estrella" data-val="5">★</span>
-        </div>
-      </div>
-
-      <div class="item-calificacion" data-categoria="ambiente">
-        <div class="item-titulo">Ambiente y Limpieza</div>
-        <div class="estrellas-row">
-          <span class="estrella" data-val="1">★</span>
-          <span class="estrella" data-val="2">★</span>
-          <span class="estrella" data-val="3">★</span>
-          <span class="estrella" data-val="4">★</span>
-          <span class="estrella" data-val="5">★</span>
-        </div>
-      </div>
-
-      <div class="item-calificacion" data-categoria="general">
-        <div class="item-titulo">Satisfacción de la Experiencia General</div>
-        <div class="estrellas-row">
-          <span class="estrella" data-val="1">★</span>
-          <span class="estrella" data-val="2">★</span>
-          <span class="estrella" data-val="3">★</span>
-          <span class="estrella" data-val="4">★</span>
-          <span class="estrella" data-val="5">★</span>
-        </div>
-      </div>
-
-      <div class="campo-grupo" style="margin-top: 12px;">
-        <label>Comentario o sugerencia (opcional)</label>
-        <textarea id="inp-comentario" rows="2" placeholder="Contanos qué fue lo que más te gustó o qué podemos mejorar..."></textarea>
-      </div>
-
-      <div id="error-paso2" class="error-msg">Por favor calificá las 5 categorías para habilitar la ruleta.</div>
-      <button class="btn-dorado" onclick="habilitarRuleta()">Enviar y Habilitar Ruleta</button>
-      <button class="btn-dorado btn-volver" onclick="volverAPaso1()">Volver a mis datos</button>
+  <!-- ================= 2. MODAL CENTRAL DE ALERTA CON X ================= -->
+  <div id="modal-alerta-central" onclick="if(event.target===this) cerrarAlertaCentral()">
+    <div class="alerta-card-central">
+      <button class="btn-cerrar-alerta" onclick="cerrarAlertaCentral()" aria-label="Cerrar alerta">✕</button>
+      <div style="font-size:40px; margin-bottom:8px;">⚠️</div>
+      <h3 style="color:var(--danger); font-size:18px; font-weight:800; margin-bottom:8px;">Aviso Importante</h3>
+      <p id="texto-alerta-central" style="font-size:14px; color:var(--text-main); line-height:1.5; margin-bottom:18px;"></p>
+      <button class="btn btn-blue" onclick="cerrarAlertaCentral()">Entendido</button>
     </div>
   </div>
 
-  <!-- ================= PASO 3: RULETA DE PREMIOS (CON HOWIE) ================= -->
-  <div id="paso-3" class="seccion-oculta">
-    <p class="saludo-ruleta">¡Gracias <strong id="nombre-saludo"></strong>! Tocá <strong>GIRAR</strong> para descubrir tu obsequio.</p>
+  <!-- ================= HEADER ================= -->
+  <header>
+    <div class="header-top">
+      <div class="header-saludo">
+        <small>HOWARD JOHNSON VILLA CARLOS PAZ</small>
+        <h2 id="header-usuario">Recreación & Aventuras</h2>
+      </div>
+      <div class="header-acciones">
+        <button id="btn-instalar-pwa" class="btn-header" onclick="instalarAppPWA()">📲 App</button>
+        <button class="btn-header" onclick="cargarDatos(true)">↻</button>
+      </div>
+    </div>
+  </header>
 
-    <div class="escenario-ruleta">
-      <div class="ruleta-wrapper">
-        <!-- Cuerpo de Howie -->
-        <div class="howie-contenedor">
-          <img src="hc.png" alt="Howie" class="howie-cuerpo" id="howieCuerpo">
+  <!-- ================= SECCIÓN 1: CRONOGRAMA ================= -->
+  <div id="sec-cronograma" class="seccion activa">
+    <div class="dias-scroll" id="tabs-dias"></div>
+    <div class="contenedor" id="lista-actividades">
+      <p style="text-align:center; padding:30px; color:var(--text-muted);">Cargando actividades de Howie...</p>
+    </div>
+  </div>
+
+  <!-- ================= SECCIÓN 2: MIS RESERVAS ================= -->
+  <div id="sec-reservas" class="seccion">
+    <div class="contenedor">
+      <h3 style="margin: 12px 0; color: var(--hj-blue);">🎟️ Mis Inscripciones</h3>
+      <div id="lista-mis-reservas"></div>
+    </div>
+  </div>
+
+  <!-- ================= SECCIÓN 3: FOTOS DEL DÍA ================= -->
+  <div id="sec-fotos" class="seccion">
+    <div class="contenedor">
+      <h3 style="margin: 12px 0 4px 0; color: var(--hj-blue);">📸 Fotos y Videos del Día</h3>
+      <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">Entrá a la carpeta del día, buscate y descargá tus fotos en calidad original.</p>
+      <div id="lista-fotos"></div>
+    </div>
+  </div>
+
+  <!-- ================= SECCIÓN 4: PANEL STAFF ================= -->
+  <div id="sec-staff" class="seccion">
+    <div class="contenedor">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin:12px 0;">
+        <h3 style="color:var(--hj-blue);">🔒 Panel Equipo Recreación</h3>
+        <button class="btn btn-outline btn-sm" onclick="cerrarStaff()">Salir Staff</button>
+      </div>
+
+      <div class="staff-tabs">
+        <button class="staff-tab activo" onclick="cambiarTabStaff('inscriptos', this)">📋 Anotados & DNI</button>
+        <button class="staff-tab" onclick="cambiarTabStaff('editar-crono', this)">📅 Actividades</button>
+        <button class="staff-tab" onclick="cambiarTabStaff('alertas-fotos', this)">⚠️ Alertas & Fotos</button>
+      </div>
+
+      <!-- SUBTAB A: INSCRIPTOS, PAGOS, DIFUSIÓN GUIADA, GRILLA DNI Y EXCEL -->
+      <div id="staff-inscriptos">
+        <div class="input-group">
+          <label>Filtrar por Actividad:</label>
+          <select id="filtro-act-staff" onchange="renderInscriptosStaff()"></select>
         </div>
 
-        <!-- Bisel dorado + Canvas de ruleta -->
-        <div class="bisel-exterior">
-          <div class="bisel-interior">
-            <canvas id="ruleta" width="600" height="600"></canvas>
+        <div id="box-difusion-act" style="background:#FFF3E0; border:1px solid #FDBA74; padding:12px; border-radius:14px; margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:12px; color:#9A3412;">📢 Aviso a los anotados:</strong>
+            <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#9A3412; cursor:pointer;">
+              <input type="checkbox" id="chk-seleccionar-todos" checked onchange="toggleSeleccionarTodos(this.checked)">
+              Seleccionar todos
+            </label>
           </div>
+
+          <textarea id="msg-difusion-staff" rows="2" placeholder="Ej: ¡Hola! Por clima pasamos la actividad al Salón Kids en 15 min."></textarea>
+
+          <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="iniciarEnvioGuiado()">📲 Iniciar Envío Guiado (1 a 1)</button>
+            <button class="btn btn-blue btn-sm" onclick="exportarGrillaDNI()">📄 Copiar Grilla DNI</button>
+            <button class="btn btn-success btn-sm" onclick="descargarExcelCSV()">📥 Descargar Excel (.csv)</button>
+          </div>
+
+          <div id="zona-envio-guiado" class="guia-envio-box oculto"></div>
         </div>
 
-        <!-- Ala de Howie -->
-        <img src="ha.png" alt="Puntero Howie" class="howie-ala" id="howieAla">
+        <div id="lista-inscriptos-staff"></div>
+      </div>
 
-        <!-- Botón central -->
-        <button class="btn-girar" id="btnGirar">Girar</button>
+      <!-- SUBTAB B: CREAR / EDITAR CRONOGRAMA -->
+      <div id="staff-editar-crono" class="oculto">
+        <button class="btn btn-primary" style="margin-bottom:14px;" onclick="abrirFormActividad()">+ Nueva Actividad / Evento Especial</button>
+        <div id="lista-crono-staff"></div>
+      </div>
+
+      <!-- SUBTAB C: ALERTA GENERAL Y CARPETAS DE FOTOS -->
+      <div id="staff-alertas-fotos" class="oculto">
+        <div style="background:#fff; padding:16px; border-radius:16px; margin-bottom:16px; border:1px solid #E2E8F0;">
+          <h4 style="color:var(--danger); margin-bottom:8px;">⚠️ Alerta Emergente Central</h4>
+          <div class="input-group">
+            <label>Estado de la alerta</label>
+            <select id="st-alerta-activa">
+              <option value="NO">Oculta (Todo normal)</option>
+              <option value="SI">Visible (Salta al abrir la app)</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Mensaje de alerta</label>
+            <input type="text" id="st-alerta-msg" placeholder="Ej: Por lluvia, Aquagym pasa al salón cerrado.">
+          </div>
+          <button class="btn btn-blue btn-sm" onclick="guardarAlertaStaff()">Guardar Alerta</button>
+        </div>
+
+        <div style="background:#fff; padding:16px; border-radius:16px; border:1px solid #E2E8F0;">
+          <h4 style="color:var(--hj-blue); margin-bottom:8px;">📸 Subir Carpeta Diaria de Fotos</h4>
+          <div class="input-group">
+            <label>Título / Fecha del día</label>
+            <input type="text" id="st-foto-titulo" placeholder="Ej: Martes 24/11 - Pileta y Búsqueda">
+          </div>
+          <div class="input-group">
+            <label>Descripción corta</label>
+            <input type="text" id="st-foto-desc" placeholder="Fotos y videos de la jornada con Howie">
+          </div>
+          <div class="input-group">
+            <label>Link de la carpeta de Google Drive</label>
+            <input type="url" id="st-foto-link" placeholder="https://drive.google.com/drive/folders/...">
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="agregarFotoStaff()">Publicar Carpeta</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- ================= POPUP DE PREMIO GANADO + GOOGLE REVIEWS ================= -->
-  <div class="modal-overlay" id="modalPremio">
-    <div class="modal-card">
-      <div class="modal-subtitulo">Howard Johnson Plaza</div>
-      <div class="modal-titulo">¡Felicitaciones ganaste!</div>
-      <div class="modal-premio" id="textoPremioGanado">Premio</div>
-      <p class="nota-canje">Mostrá esta pantalla a nuestro equipo para disfrutar tu cortesía.</p>
-
-      <!-- Aparece SOLO si el promedio fue >= 4 estrellas -->
-      <div id="bloque-google" class="caja-google seccion-oculta">
-        <p><strong>¡Nos alegra que hayas disfrutado tu visita!</strong><br>¿Nos ayudás dejando tu opinión en Google? <span id="aviso-copiado" style="color: var(--gold-light); display:none;"><br>(Ya copiamos tu comentario para que solo tengas que pegarlo)</span></p>
-        <a id="link-google-reviews" href="#" target="_blank" class="btn-google" onclick="copiarComentarioAntesDeIr()">Dejar reseña en Google</a>
+  <!-- ================= MODAL FICHA DE ACTIVIDAD (PASO 1: INFO / PASO 2: INSCRIPCIÓN) ================= -->
+  <div id="modal-actividad" class="modal-bg" onclick="if(event.target===this) cerrarModalConHistorial()">
+    <div class="modal-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+        <div>
+          <span id="mod-dia-hora" class="act-hora">Lunes 10:30</span>
+          <h3 id="mod-titulo" style="font-size:19px; color:var(--hj-blue); margin-top:8px;">Título</h3>
+        </div>
+        <button onclick="cerrarModalConHistorial()" style="background:#F1F5F9; border:none; width:34px; height:34px; border-radius:50%; font-size:18px; cursor:pointer;">✕</button>
       </div>
 
-      <button class="btn-dorado" id="btnReiniciar">Finalizar</button>
+      <!-- PASO 1: INFORMACIÓN DE LA ACTIVIDAD -->
+      <div id="paso-info-actividad">
+        <p id="mod-meta" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;"></p>
+        <p id="mod-desc" style="font-size:14px; line-height:1.55; background:#F8FAFC; padding:14px; border-radius:14px; margin-bottom:14px;"></p>
+
+        <div id="mod-info-pago" class="oculto" style="background:#FEF9C3; border:1px solid #FDE047; padding:10px 12px; border-radius:12px; margin-bottom:14px; font-size:13px;">
+          <strong>💳 Actividad arancelada:</strong> <span id="mod-precio"></span>
+        </div>
+
+        <div id="mod-accion-paso1"></div>
+      </div>
+
+      <!-- PASO 2: FORMULARIO DE INSCRIPCIÓN -->
+      <div id="paso-form-inscripcion" class="oculto">
+        <button class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="volverAInfoActividad()">⬅ Volver a la info</button>
+        <div id="mod-form-inscripcion"></div>
+      </div>
     </div>
   </div>
+
+  <!-- ================= MODAL EDITAR/CREAR ACTIVIDAD (STAFF) ================= -->
+  <div id="modal-form-act" class="modal-bg" onclick="if(event.target===this) cerrarModalConHistorial()">
+    <div class="modal-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 id="form-act-titulo-modal" style="color:var(--hj-blue);">Editar Actividad</h3>
+        <button onclick="cerrarModalConHistorial()" style="background:#F1F5F9; border:none; width:34px; height:34px; border-radius:50%; font-size:18px;">✕</button>
+      </div>
+      <input type="hidden" id="edit-id">
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="input-group">
+          <label>Día</label>
+          <select id="edit-dia">
+            <option>Lunes</option><option>Martes</option><option>Miércoles</option>
+            <option>Jueves</option><option>Viernes</option><option>Sábado</option>
+            <option>Domingo</option><option>Especial</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>Horario</label>
+          <input type="time" id="edit-hora">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>Nombre de la Actividad</label>
+        <input type="text" id="edit-titulo" placeholder="Ej: Caminata Cerro de la Cruz">
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="input-group">
+          <label>Punto de encuentro / Lugar</label>
+          <input type="text" id="edit-lugar" placeholder="Ej: Lobby">
+        </div>
+        <div class="input-group">
+          <label>Edad sugerida</label>
+          <input type="text" id="edit-edad" placeholder="Ej: Familiar / +6 años">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>Descripción e info para el huésped</label>
+        <textarea id="edit-desc" rows="2"></textarea>
+      </div>
+
+      <div class="input-group">
+        <label>Modalidad de Inscripción</label>
+        <select id="edit-tipo" onchange="toggleCamposTipoAct()">
+          <option value="libre">Libre (Sin inscripción)</option>
+          <option value="simple">Por cupo simple (Cantidad de personas)</option>
+          <option value="inventario">Por inventario / ítems (Ej: Tipos de Bicis)</option>
+          <option value="nomina">Con Nómina y DNI (Ej: Cerro de la Cruz)</option>
+        </select>
+      </div>
+
+      <div id="box-edit-cupo" class="input-group oculto">
+        <label>Cupo total disponible</label>
+        <input type="number" id="edit-cupo" value="15">
+      </div>
+
+      <div id="box-edit-items" class="input-group oculto">
+        <label>Ítems y stock (Formato: Nombre:Cantidad, separados por coma)</label>
+        <input type="text" id="edit-items-texto" placeholder="Adulto común:6, Con sillita bebé:2, Rodado 20:3">
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="input-group">
+          <label>¿Es arancelada (paga)?</label>
+          <select id="edit-paga" onchange="toggleCamposPagoAct()">
+            <option value="NO">No (Gratuita)</option>
+            <option value="SI">Sí (Con link de pago)</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>Estado</label>
+          <select id="edit-estado">
+            <option value="Activa">Activa</option>
+            <option value="Reprogramada">Reprogramada</option>
+            <option value="Suspendida">Suspendida</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="box-edit-pago" class="oculto">
+        <div class="input-group">
+          <label>Valor / Precio</label>
+          <input type="text" id="edit-precio" placeholder="Ej: $8.500 por persona">
+        </div>
+        <div class="input-group">
+          <label>Link de Pago (Mercado Pago / Mobbex)</label>
+          <input type="url" id="edit-link-pago" placeholder="https://mpago.la/...">
+        </div>
+      </div>
+
+      <button class="btn btn-primary" onclick="guardarActividadStaff()">Guardar Actividad</button>
+    </div>
+  </div>
+
+  <!-- ================= BARRA NAVEGACIÓN INFERIOR ================= -->
+  <nav class="bottom-nav">
+    <button id="nav-btn-cronograma" class="nav-btn activo" onclick="navegar('cronograma', this)">
+      <span class="ico">📅</span>Cronograma
+    </button>
+    <button id="nav-btn-reservas" class="nav-btn" onclick="navegar('reservas', this)">
+      <span class="ico">🎟️</span>Mis Reservas
+    </button>
+    <button id="nav-btn-fotos" class="nav-btn" onclick="navegar('fotos', this)">
+      <span class="ico">📸</span>Fotos
+    </button>
+    <button id="nav-btn-staff" class="nav-btn" onclick="abrirAccesoStaff(this)">
+      <span class="ico">🔒</span>Staff
+    </button>
+  </nav>
 
   <script>
     /* =========================================================================
-       CONFIGURACIÓN DE ENLACES (PEGÁ ACÁ TUS 2 URLS CUANDO LAS TENGAS)
+       CONFIGURACIÓN DE TU GOOGLE APPS SCRIPT Y PIN STAFF
        ========================================================================= */
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzgn8W6Q4OKKH9yGhKo2FerbPob0VX14YINalNRuRfxtlV-jmiBiG0-ujFaLLw7sGf4/exec";
-    const GOOGLE_REVIEW_LINK = "https://g.page/r/CakGk6OVDSGfECE/review";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyMMLe9-BHUDXhSxKwjKnvRONX778UuJjh6tq5Qpv70Yiggay-tgiIBfW_AJ61XOxoB/exec";
+    const PIN_STAFF_LOCAL = "2026";
 
-    /* =========================================================================
-       1. LÓGICA DE ENCUESTA Y DATOS DEL CLIENTE
-       ========================================================================= */
-    const datosCliente = {
-      nombre: "",
-      cumple: "",
-      telefono: "",
-      email: "",
-      atencion: 0,
-      comida: 0,
-      tiempo: 0,
-      ambiente: 0,
-      general: 0,
-      comentario: "",
-      premio: ""
+    const DIAS_SEMANA = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo", "Especial"];
+    let diaSeleccionado = "Lunes";
+    let huesped = null;
+    let staffPinActivo = null;
+    let seccionActual = "cronograma";
+
+    let appData = {
+      cronograma: [],
+      reservas: [],
+      fotos: [],
+      alerta: { Activa: "NO", Mensaje: "" }
     };
 
-    document.querySelectorAll(".item-calificacion").forEach(bloque => {
-      const categoria = bloque.dataset.categoria;
-      const estrellas = bloque.querySelectorAll(".estrella");
+    let actividadActualModal = null;
+    let colaEnvioGuiado = [];
+    let indiceEnvioGuiado = 0;
+    let avisadosSet = new Set();
 
-      estrellas.forEach(estrella => {
-        estrella.addEventListener("click", () => {
-          const valor = Number(estrella.dataset.val);
-          datosCliente[categoria] = valor;
-          estrellas.forEach(e => {
-            e.classList.toggle("seleccionada", Number(e.dataset.val) <= valor);
-          });
-        });
+    let deferredPromptPWA = null;
+
+    /* =========================================================================
+       FORMATEADOR DE HORA LIMPIO (CORRIGE EL FORMATO 1899-12-30 DE GOOGLE SHEETS)
+       ========================================================================= */
+    function formatearHora(valor) {
+      if (!valor) return "";
+      const str = String(valor).trim();
+      if (str.includes("T") && str.includes("Z")) {
+        const fecha = new Date(str);
+        if (!isNaN(fecha.getTime())) {
+          const hs = String(fecha.getHours()).padStart(2, "0");
+          const min = String(fecha.getMinutes()).padStart(2, "0");
+          return `${hs}:${min}`;
+        }
+      }
+      return str.slice(0, 5);
+    }
+
+    /* =========================================================================
+       CONFIGURACIÓN PWA (APP DESCARGABLE + ONLINE UNIFICADA)
+       ========================================================================= */
+    function inicializarPWA() {
+      const manifestObj = {
+        name: "Recreación Howard Johnson",
+        short_name: "Recreación HJ",
+        start_url: window.location.href,
+        display: "standalone",
+        background_color: "#004A97",
+        theme_color: "#004A97",
+        icons: [
+          {
+            src: "https://cdn-icons-png.flaticon.com/512/3069/3069172.png",
+            sizes: "512x512",
+            type: "image/png"
+          }
+        ]
+      };
+      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/json" });
+      const manifestURL = URL.createObjectURL(manifestBlob);
+      const linkManifest = document.createElement("link");
+      linkManifest.rel = "manifest";
+      linkManifest.href = manifestURL;
+      document.head.appendChild(linkManifest);
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPromptPWA = e;
       });
-    });
+    }
 
-    // Auto-formato dd/mm/aaaa mientras escribe
-    document.getElementById("inp-cumple").addEventListener("input", function (e) {
-      let v = e.target.value.replace(/\D/g, "").slice(0, 8);
-      if (v.length >= 5) {
-        e.target.value = `${v.slice(0, 2)}/${v.slice(2, 4)}/${v.slice(4)}`;
-      } else if (v.length >= 3) {
-        e.target.value = `${v.slice(0, 2)}/${v.slice(2)}`;
+    async function instalarAppPWA() {
+      if (deferredPromptPWA) {
+        deferredPromptPWA.prompt();
+        const { outcome } = await deferredPromptPWA.userChoice;
+        if (outcome === "accepted") {
+          deferredPromptPWA = null;
+        }
       } else {
-        e.target.value = v;
-      }
-    });
-
-    function irAPaso2() {
-      const nombre = document.getElementById("inp-nombre").value.trim();
-      const cumpleTexto = document.getElementById("inp-cumple").value.trim();
-      const telefono = document.getElementById("inp-telefono").value.trim();
-      const email = document.getElementById("inp-email").value.trim();
-      const errorEl = document.getElementById("error-paso1");
-
-      if (!nombre || !cumpleTexto || !telefono || !email) {
-        errorEl.innerText = "Por favor completá todos tus datos para continuar.";
-        errorEl.style.display = "block";
-        return;
-      }
-
-      // Validar formato dd/mm/aaaa y fecha real
-      const partes = cumpleTexto.split("/");
-      const dia = Number(partes[0]);
-      const mes = Number(partes[1]);
-      const anio = Number(partes[2]);
-      const fechaCheck = new Date(anio, mes - 1, dia);
-
-      if (
-        partes.length !== 3 ||
-        cumpleTexto.length !== 10 ||
-        anio < 1920 ||
-        anio > new Date().getFullYear() ||
-        fechaCheck.getFullYear() !== anio ||
-        fechaCheck.getMonth() !== mes - 1 ||
-        fechaCheck.getDate() !== dia
-      ) {
-        errorEl.innerText = "Ingresá una fecha válida en formato dd/mm/aaaa (ej: 15/08/1990).";
-        errorEl.style.display = "block";
-        return;
-      }
-
-      errorEl.style.display = "none";
-      datosCliente.nombre = nombre;
-      datosCliente.cumple = `${anio}-${String(mes).padStart(2, "0")}-${String(dia).padStart(2, "0")}`;
-      datosCliente.telefono = telefono;
-      datosCliente.email = email;
-
-      document.getElementById("paso-1").classList.add("seccion-oculta");
-      document.getElementById("paso-2").classList.remove("seccion-oculta");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function volverAPaso1() {
-      document.getElementById("paso-2").classList.add("seccion-oculta");
-      document.getElementById("paso-1").classList.remove("seccion-oculta");
-    }
-
-    function habilitarRuleta() {
-      const errorEl = document.getElementById("error-paso2");
-      if (
-        datosCliente.atencion === 0 ||
-        datosCliente.comida === 0 ||
-        datosCliente.tiempo === 0 ||
-        datosCliente.ambiente === 0 ||
-        datosCliente.general === 0
-      ) {
-        errorEl.style.display = "block";
-        return;
-      }
-
-      errorEl.style.display = "none";
-      datosCliente.comentario = document.getElementById("inp-comentario").value.trim();
-
-      document.getElementById("nombre-saludo").innerText = datosCliente.nombre.split(" ")[0];
-      document.getElementById("paso-2").classList.add("seccion-oculta");
-      document.getElementById("paso-3").classList.remove("seccion-oculta");
-      dibujarRuleta();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function guardarEnGoogleSheets() {
-      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("PEGAR_AQUI")) {
-        console.warn("Falta configurar GOOGLE_SCRIPT_URL. Datos listos:", datosCliente);
-        return;
-      }
-
-      fetch(GOOGLE_SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(datosCliente)
-      }).catch(err => console.error("Error al guardar en Sheets:", err));
-    }
-
-    function copiarComentarioAntesDeIr() {
-      if (datosCliente.comentario && navigator.clipboard) {
-        navigator.clipboard.writeText(datosCliente.comentario).catch(() => {});
+        Swal.fire({
+          title: "📲 Descargar App en tu Celular",
+          html: `
+            <div style="text-align:left; font-size:13px; line-height:1.5;">
+              <p style="margin-bottom:8px;">Podés instalar esta guía como una App en tu pantalla de inicio (funciona sincronizada con la versión online):</p>
+              <p><strong>• En Android (Chrome):</strong> Tocá los <b>3 puntitos ⋮</b> arriba a la derecha y elegí <b>"Agregar a la pantalla principal"</b> o <b>"Instalar aplicación"</b>.</p>
+              <p style="margin-top:8px;"><strong>• En iPhone (Safari):</strong> Tocá el botón <b>Compartir ⬆️</b> abajo y elegí <b>"Agregar a inicio"</b>.</p>
+            </div>
+          `,
+          confirmButtonText: "¡Genial!",
+          confirmButtonColor: "#004A97"
+        });
       }
     }
 
     /* =========================================================================
-       2. RULETA DE PREMIOS (TU CÓDIGO EXACTO CON SONIDOS Y CONFETI)
+       CONTROL DEL BOTÓN / GESTO ATRÁS DEL CELULAR (EVITA QUE SE SALGA TODO)
        ========================================================================= */
-    const canvas = document.getElementById('ruleta');
-    const ctx = canvas.getContext('2d');
-    const btnGirar = document.getElementById('btnGirar');
-    const howieCuerpo = document.getElementById('howieCuerpo');
-    const howieAla = document.getElementById('howieAla');
-    const modalPremio = document.getElementById('modalPremio');
-    const textoPremioGanado = document.getElementById('textoPremioGanado');
-    const btnReiniciar = document.getElementById('btnReiniciar');
+    function inicializarHistorialAtras() {
+      history.replaceState({ vista: "cronograma" }, "");
+      history.pushState({ vista: "cronograma" }, "");
 
-    let audioCtx = null;
+      window.addEventListener("popstate", () => {
+        const modAct = document.getElementById("modal-actividad");
+        const modForm = document.getElementById("modal-form-act");
+        const modAlerta = document.getElementById("modal-alerta-central");
 
-    function activarAudio() {
-      try {
-        if (!audioCtx) {
-          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (modAlerta.classList.contains("abierto")) {
+          cerrarAlertaCentral();
+          history.pushState({ vista: seccionActual }, "");
+          return;
         }
-        if (audioCtx && audioCtx.state === 'suspended') {
-          audioCtx.resume();
+        if (modAct.classList.contains("abierto")) {
+          if (!document.getElementById("paso-form-inscripcion").classList.contains("oculto")) {
+            volverAInfoActividad();
+          } else {
+            modAct.classList.remove("abierto");
+          }
+          history.pushState({ vista: seccionActual }, "");
+          return;
         }
-      } catch (e) {}
+        if (modForm.classList.contains("abierto")) {
+          modForm.classList.remove("abierto");
+          history.pushState({ vista: seccionActual }, "");
+          return;
+        }
+
+        if (seccionActual !== "cronograma") {
+          navegar("cronograma", document.getElementById("nav-btn-cronograma"), true);
+          history.pushState({ vista: "cronograma" }, "");
+          return;
+        }
+
+        history.pushState({ vista: "cronograma" }, "");
+      });
     }
 
-    function sonarTicRuleta() {
-      try {
-        activarAudio();
-        if (!audioCtx) return;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(520, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(140, audioCtx.currentTime + 0.045);
-
-        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
-
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.045);
-      } catch (e) {}
+    function cerrarModalConHistorial() {
+      document.getElementById("modal-actividad").classList.remove("abierto");
+      document.getElementById("modal-form-act").classList.remove("abierto");
     }
 
-    function sonarGanador() {
+    /* =========================================================================
+       INICIO Y SESIÓN DEL HUÉSPED
+       ========================================================================= */
+    window.onload = () => {
+      inicializarPWA();
+      inicializarHistorialAtras();
+
+      const hoyIdx = new Date().getDay();
+      const mapaDias = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+      diaSeleccionado = mapaDias[hoyIdx] || "Lunes";
+
+      const guardado = localStorage.getItem("hj_recreacion_huesped");
+      if (guardado) {
+        huesped = JSON.parse(guardado);
+        document.getElementById("login-overlay").style.display = "none";
+        document.getElementById("header-usuario").innerText = `¡Hola, ${huesped.nombre}! (Hab. ${huesped.habitacion})`;
+      }
+
+      renderTabsDias();
+      cargarDatos(false);
+    };
+
+    async function ingresarApp() {
+      const nombre = document.getElementById("log-nombre").value.trim();
+      const habitacion = document.getElementById("log-hab").value.trim();
+      const whatsapp = document.getElementById("log-wa").value.trim();
+
+      if (!nombre || !habitacion || !whatsapp) {
+        Swal.fire("¡Un segundito!", "Completá tu nombre, habitación y WhatsApp para continuar.", "warning");
+        return;
+      }
+
+      huesped = { nombre, habitacion, whatsapp };
+      localStorage.setItem("hj_recreacion_huesped", JSON.stringify(huesped));
+
+      document.getElementById("login-overlay").style.display = "none";
+      document.getElementById("header-usuario").innerText = `¡Hola, ${huesped.nombre}! (Hab. ${huesped.habitacion})`;
+
+      await enviarPost({ action: "login_huesped", ...huesped });
+      setTimeout(() => cargarDatos(false), 1200);
+    }
+
+    /* =========================================================================
+       SINCRONIZACIÓN CON GOOGLE SHEETS
+       ========================================================================= */
+    async function cargarDatos(mostrarToast) {
+      if (SCRIPT_URL.includes("PEGAR_AQUI")) return;
+
       try {
-        activarAudio();
-        if (!audioCtx) return;
-        const notas = [523.25, 659.25, 783.99, 1046.50];
-        notas.forEach((freq, i) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'sine';
-          const inicio = audioCtx.currentTime + i * 0.11;
-          osc.frequency.setValueAtTime(freq, inicio);
+        const resp = await fetch(SCRIPT_URL);
+        const json = await resp.json();
+        if (json.status === "ok") {
+          appData = json;
+          renderTodo();
+          if (mostrarToast) {
+            Swal.fire({ toast: true, position: "top-end", icon: "success", title: "Actualizado", showConfirmButton: false, timer: 1400 });
+          }
+        }
+      } catch (err) {
+        console.error("Error cargando datos:", err);
+      }
+    }
 
-          gain.gain.setValueAtTime(0.22, inicio);
-          gain.gain.exponentialRampToValueAtTime(0.001, inicio + 0.5);
+    async function enviarPost(payload) {
+      await fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return { status: "ok" };
+    }
 
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(inicio);
-          osc.stop(inicio + 0.5);
+    function renderTodo() {
+      const modAlerta = document.getElementById("modal-alerta-central");
+      if (appData.alerta && appData.alerta.Activa === "SI" && appData.alerta.Mensaje) {
+        const alertaCerradaPrevia = sessionStorage.getItem("hj_alerta_vista");
+        if (alertaCerradaPrevia !== appData.alerta.Mensaje) {
+          document.getElementById("texto-alerta-central").innerText = appData.alerta.Mensaje;
+          modAlerta.classList.add("abierto");
+        }
+      } else {
+        modAlerta.classList.remove("abierto");
+      }
+
+      renderCronograma();
+      renderMisReservas();
+      renderFotos();
+      if (staffPinActivo) renderStaffPanel();
+    }
+
+    function cerrarAlertaCentral() {
+      document.getElementById("modal-alerta-central").classList.remove("abierto");
+      if (appData.alerta && appData.alerta.Mensaje) {
+        sessionStorage.setItem("hj_alerta_vista", appData.alerta.Mensaje);
+      }
+    }
+
+    /* =========================================================================
+       NAVEGACIÓN Y CRONOGRAMA MINIMALISTA (HORA + ACTIVIDAD)
+       ========================================================================= */
+    function navegar(secId, btn, desdePopstate = false) {
+      seccionActual = secId;
+      document.querySelectorAll(".seccion").forEach(s => s.classList.remove("activa"));
+      document.getElementById("sec-" + secId).classList.add("activa");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("activo"));
+      if (btn) btn.classList.add("activo");
+      if (!desdePopstate) {
+        history.pushState({ vista: secId }, "");
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function renderTabsDias() {
+      const cont = document.getElementById("tabs-dias");
+      cont.innerHTML = DIAS_SEMANA.map(d => `
+        <button class="dia-pill ${d === diaSeleccionado ? 'activo' : ''}" onclick="seleccionarDia('${d}')">${d}</button>
+      `).join("");
+    }
+
+    function seleccionarDia(dia) {
+      diaSeleccionado = dia;
+      renderTabsDias();
+      renderCronograma();
+    }
+
+    function renderCronograma() {
+      const cont = document.getElementById("lista-actividades");
+      const lista = appData.cronograma
+        .filter(a => a.Dia === diaSeleccionado)
+        .sort((a, b) => formatearHora(a.Hora).localeCompare(formatearHora(b.Hora)));
+
+      if (lista.length === 0) {
+        cont.innerHTML = `<div style="text-align:center; padding:40px 20px; color:var(--text-muted);">
+          <p style="font-size:32px; margin-bottom:8px;">🦉</p>
+          <strong>No hay actividades cargadas para ${diaSeleccionado}</strong>
+          <p style="font-size:12px; margin-top:4px;">Revisá otro día de la semana o la pestaña "Especial".</p>
+        </div>`;
+        return;
+      }
+
+      cont.innerHTML = lista.map(act => `
+        <div class="crono-item-simple ${act.Estado === 'Suspendida' ? 'suspendida' : ''}" onclick="abrirDetalleActividad('${act.ID}')">
+          <div class="crono-izq">
+            <span class="act-hora">🕒 ${formatearHora(act.Hora)}</span>
+            <span class="act-titulo-simple">${act.Titulo}</span>
+          </div>
+          <span class="crono-flecha">›</span>
+        </div>
+      `).join("");
+    }
+
+    /* =========================================================================
+       MODAL DETALLE (PASO 1: INFO + BOTÓN INSCRIPCIÓN / PASO 2: FORMULARIO)
+       ========================================================================= */
+    function abrirDetalleActividad(idAct) {
+      const act = appData.cronograma.find(a => a.ID === idAct);
+      if (!act) return;
+      actividadActualModal = act;
+
+      document.getElementById("paso-info-actividad").classList.remove("oculto");
+      document.getElementById("paso-form-inscripcion").classList.add("oculto");
+
+      document.getElementById("mod-dia-hora").innerText = `${act.Dia} • ${formatearHora(act.Hora)} hs`;
+      document.getElementById("mod-titulo").innerText = act.Titulo;
+      document.getElementById("mod-meta").innerText = `📍 Lugar: ${act.Lugar}   |   👥 Edad: ${act.Edad}`;
+      document.getElementById("mod-desc").innerText = act.Descripcion;
+
+      const boxPago = document.getElementById("mod-info-pago");
+      if (act.Paga === "SI") {
+        document.getElementById("mod-precio").innerText = act.Precio || "Consultar valor";
+        boxPago.classList.remove("oculto");
+      } else {
+        boxPago.classList.add("oculto");
+      }
+
+      const accionPaso1 = document.getElementById("mod-accion-paso1");
+
+      if (act.Estado === "Suspendida") {
+        accionPaso1.innerHTML = `<div style="background:#FEE2E2; color:#991B1B; padding:12px; border-radius:12px; text-align:center; font-size:13px; font-weight:700;">
+          ⚠️ Esta actividad se encuentra suspendida.
+        </div>`;
+      } else if (act.TipoCupo === "libre") {
+        accionPaso1.innerHTML = `<div style="background:#DCFCE7; color:#166534; padding:12px; border-radius:12px; text-align:center; font-size:13px; font-weight:600;">
+          ✅ Actividad libre: No es necesario inscribirse. ¡Te esperamos directamente en ${act.Lugar}!
+        </div>`;
+      } else if (act.Disponibles <= 0) {
+        accionPaso1.innerHTML = `<div style="background:#FEE2E2; color:#991B1B; padding:12px; border-radius:12px; text-align:center; font-size:13px; font-weight:600;">
+          ⚠️ Cupos completos por el momento.
+        </div>`;
+      } else {
+        accionPaso1.innerHTML = `
+          <p style="font-size:12px; color:#C2410C; font-weight:700; text-align:center; margin-bottom:10px;">
+            🔥 Quedan ${act.Disponibles} lugares disponibles
+          </p>
+          <button class="btn btn-primary" onclick="mostrarFormularioInscripcion()">✍️ Inscripción</button>
+        `;
+      }
+
+      history.pushState({ modal: true }, "");
+      document.getElementById("modal-actividad").classList.add("abierto");
+    }
+
+    function mostrarFormularioInscripcion() {
+      const act = actividadActualModal;
+      if (!act) return;
+
+      document.getElementById("paso-info-actividad").classList.add("oculto");
+      document.getElementById("paso-form-inscripcion").classList.remove("oculto");
+
+      const formCont = document.getElementById("mod-form-inscripcion");
+
+      if (act.TipoCupo === "simple") {
+        formCont.innerHTML = `
+          <div class="input-group">
+            <label>¿Cuántas personas participan? (Disponibles: ${act.Disponibles})</label>
+            <input type="number" id="res-cant-simple" min="1" max="${act.Disponibles}" value="1">
+          </div>
+          <button class="btn btn-primary" onclick="confirmarInscripcion()">Confirmar Reserva</button>
+        `;
+      } else if (act.TipoCupo === "inventario") {
+        const itemsHtml = act.ItemsEstado.map((it) => `
+          <div class="item-stock-row">
+            <div>
+              <strong style="font-size:14px;">${it.nombre}</strong>
+              <small style="display:block; color:var(--text-muted);">Disponibles: ${it.disponibles}</small>
+            </div>
+            <input type="number" class="inp-item-stock" data-nombre="${it.nombre}" min="0" max="${it.disponibles}" value="0" style="width:72px; text-align:center;">
+          </div>
+        `).join("");
+        formCont.innerHTML = `
+          <label style="display:block; font-size:12px; font-weight:700; color:var(--hj-blue); margin-bottom:8px;">Seleccioná cantidades por tipo:</label>
+          ${itemsHtml}
+          <button class="btn btn-primary" style="margin-top:8px;" onclick="confirmarInscripcion()">Reservar Unidades</button>
+        `;
+      } else if (act.TipoCupo === "nomina") {
+        formCont.innerHTML = `
+          <div class="input-group">
+            <label>Cantidad de integrantes de la familia (Disponibles: ${act.Disponibles})</label>
+            <input type="number" id="res-cant-nomina" min="1" max="${act.Disponibles}" value="1" onchange="generarCamposDNI()">
+          </div>
+          <div id="contenedor-campos-dni"></div>
+          <button class="btn btn-primary" style="margin-top:8px;" onclick="confirmarInscripcion()">Confirmar Nómina e Inscribir</button>
+        `;
+        generarCamposDNI();
+      }
+    }
+
+    function volverAInfoActividad() {
+      document.getElementById("paso-form-inscripcion").classList.add("oculto");
+      document.getElementById("paso-info-actividad").classList.remove("oculto");
+    }
+
+    function generarCamposDNI() {
+      const cant = Math.min(Number(document.getElementById("res-cant-nomina").value) || 1, actividadActualModal.Disponibles);
+      const cont = document.getElementById("contenedor-campos-dni");
+      let html = "";
+      for (let i = 1; i <= cant; i++) {
+        html += `
+          <div class="persona-dni-box">
+            <strong style="font-size:12px; color:var(--hj-blue);">Integrante #${i}</strong>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:6px;">
+              <input type="text" class="dni-nombre" placeholder="Nombre" value="${i === 1 ? huesped.nombre : ''}">
+              <input type="text" class="dni-apellido" placeholder="Apellido">
+            </div>
+            <input type="text" class="dni-doc" placeholder="N° de DNI" style="margin-top:6px;">
+          </div>
+        `;
+      }
+      cont.innerHTML = html;
+    }
+
+    async function confirmarInscripcion() {
+      const act = actividadActualModal;
+      let cantidadTotal = 0;
+      let detalleItems = {};
+      let nominaDNI = [];
+
+      if (act.TipoCupo === "simple") {
+        cantidadTotal = Number(document.getElementById("res-cant-simple").value);
+        if (cantidadTotal < 1 || cantidadTotal > act.Disponibles) {
+          return Swal.fire("Cantidad inválida", `Elegí entre 1 y ${act.Disponibles} lugares.`, "warning");
+        }
+      } else if (act.TipoCupo === "inventario") {
+        document.querySelectorAll(".inp-item-stock").forEach(inp => {
+          const val = Number(inp.value) || 0;
+          const max = Number(inp.max) || 0;
+          if (val > 0) {
+            if (val > max) cantidadTotal = -999;
+            detalleItems[inp.dataset.nombre] = val;
+            cantidadTotal += val;
+          }
         });
-      } catch (e) {}
-    }
+        if (cantidadTotal < 0) return Swal.fire("Stock excedido", "Superaste la cantidad disponible de un ítem.", "warning");
+        if (cantidadTotal === 0) return Swal.fire("Seleccioná al menos 1", "Indicá qué unidad querés reservar.", "warning");
+      } else if (act.TipoCupo === "nomina") {
+        const nombres = document.querySelectorAll(".dni-nombre");
+        const apellidos = document.querySelectorAll(".dni-apellido");
+        const docs = document.querySelectorAll(".dni-doc");
+        for (let i = 0; i < nombres.length; i++) {
+          const n = nombres[i].value.trim();
+          const a = apellidos[i].value.trim();
+          const d = docs[i].value.trim();
+          if (!n || !a || !d) {
+            return Swal.fire("Faltan datos", `Completá Nombre, Apellido y DNI del integrante #${i + 1}.`, "warning");
+          }
+          nominaDNI.push({ nombre: n, apellido: a, dni: d });
+        }
+        cantidadTotal = nominaDNI.length;
+      }
 
-    function lanzarConfetiGanador() {
-      try {
-        if (typeof confetti === 'function') {
-          confetti({
-            particleCount: 120,
-            spread: 75,
-            origin: { y: 0.6 },
-            colors: ['#f6e29c', '#ea8b38', '#ffffff', '#1c3561']
+      Swal.fire({ title: "Registrando reserva...", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+
+      await enviarPost({
+        action: "crear_reserva",
+        idActividad: act.ID,
+        actividad: act.Titulo,
+        dia: act.Dia,
+        hora: formatearHora(act.Hora),
+        nombreTitular: huesped.nombre,
+        habitacion: huesped.habitacion,
+        whatsapp: huesped.whatsapp,
+        cantidadTotal,
+        detalleItems,
+        nominaDNI,
+        paga: act.Paga
+      });
+
+      cerrarModalConHistorial();
+      setTimeout(async () => {
+        await cargarDatos(false);
+        if (act.Paga === "SI" && act.LinkPago) {
+          Swal.fire({
+            icon: "success",
+            title: "¡Cupo reservado!",
+            text: "Tu lugar ya está bloqueado. Tocá el botón para abonar ahora y confirmar tu pago.",
+            confirmButtonText: "💳 Ir a Pagar Ahora",
+            confirmButtonColor: "#F57C00"
+          }).then(() => {
+            window.open(act.LinkPago, "_blank");
           });
-        }
-      } catch (e) {}
-    }
-
-    function limpiarConfeti() {
-      try {
-        if (typeof confetti !== 'undefined' && confetti.reset) {
-          confetti.reset();
-        }
-      } catch (e) {}
-    }
-
-    function configurarRutaImagen(imgEl, nombreArchivo) {
-      const rutas = [nombreArchivo, `img/${nombreArchivo}`, `assets/${nombreArchivo}`, `images/${nombreArchivo}`];
-      let intento = 0;
-      imgEl.onerror = function() {
-        intento++;
-        if (intento < rutas.length) {
-          imgEl.src = rutas[intento];
-        }
-      };
-    }
-    configurarRutaImagen(howieCuerpo, 'hc.png');
-    configurarRutaImagen(howieAla, 'ha.png');
-
-    const segmentos = [
-      { label: 'Premio dificil', peso: 2,  color1: '#f5df96', color2: '#b8891e', textoColor: '#091326', especial: true },
-      { label: 'premio m1',      peso: 12, color1: '#162b4d', color2: '#0d1b33', textoColor: '#f5f0e6', especial: false },
-      { label: 'premio m2',      peso: 12, color1: '#1e3a66', color2: '#132645', textoColor: '#f5f0e6', especial: false },
-      { label: 'Premio facil',   peso: 26, color1: '#162b4d', color2: '#0d1b33', textoColor: '#f5f0e6', especial: false },
-      { label: 'premio m3',      peso: 12, color1: '#1e3a66', color2: '#132645', textoColor: '#f5f0e6', especial: false },
-      { label: 'premio m4',      peso: 12, color1: '#162b4d', color2: '#0d1b33', textoColor: '#f5f0e6', especial: false },
-      { label: 'premio m5',      peso: 12, color1: '#1e3a66', color2: '#132645', textoColor: '#f5f0e6', especial: false },
-      { label: 'premio m6',      peso: 12, color1: '#162b4d', color2: '#0d1b33', textoColor: '#f5f0e6', especial: false }
-    ];
-
-    const totalGajos = segmentos.length;
-    const arcoGajo = (2 * Math.PI) / totalGajos;
-    let anguloActual = 0;
-    let girando = false;
-
-    function dibujarRuleta() {
-      const centroX = canvas.width / 2;
-      const centroY = canvas.height / 2;
-      const radio = canvas.width / 2;
-
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      for (let i = 0; i < totalGajos; i++) {
-        const anguloInicio = anguloActual + i * arcoGajo;
-        const anguloFin = anguloInicio + arcoGajo;
-        const seg = segmentos[i];
-
-        ctx.beginPath();
-        ctx.moveTo(centroX, centroY);
-        ctx.arc(centroX, centroY, radio, anguloInicio, anguloFin);
-        ctx.closePath();
-
-        const grad = ctx.createRadialGradient(centroX, centroY, 45, centroX, centroY, radio);
-        grad.addColorStop(0, seg.color1);
-        grad.addColorStop(1, seg.color2);
-        ctx.fillStyle = grad;
-        ctx.fill();
-
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = 'rgba(212, 175, 55, 0.55)';
-        ctx.stroke();
-
-        ctx.save();
-        ctx.translate(centroX, centroY);
-        ctx.rotate(anguloInicio + arcoGajo / 2);
-        ctx.textAlign = 'right';
-        ctx.fillStyle = seg.textoColor;
-        ctx.font = seg.especial
-          ? '700 22px Montserrat, sans-serif'
-          : '500 20px Montserrat, sans-serif';
-        ctx.fillText(seg.label, radio - 38, 7);
-        ctx.restore();
-      }
-
-      for (let i = 0; i < totalGajos; i++) {
-        const anguloPin = anguloActual + i * arcoGajo;
-        const pinX = centroX + Math.cos(anguloPin) * (radio - 14);
-        const pinY = centroY + Math.sin(anguloPin) * (radio - 14);
-
-        ctx.beginPath();
-        ctx.arc(pinX, pinY, 5, 0, 2 * Math.PI);
-        ctx.fillStyle = '#f6e29c';
-        ctx.fill();
-        ctx.lineWidth = 1.5;
-        ctx.strokeStyle = '#7d5c0c';
-        ctx.stroke();
-      }
-    }
-
-    function elegirIndiceGanador() {
-      const sumaPesos = segmentos.reduce((acc, s) => acc + s.peso, 0);
-      let random = Math.random() * sumaPesos;
-      for (let i = 0; i < segmentos.length; i++) {
-        if (random < segmentos[i].peso) return i;
-        random -= segmentos[i].peso;
-      }
-      return 0;
-    }
-
-    function girarRuleta() {
-      if (girando) return;
-      activarAudio();
-      girando = true;
-      btnGirar.disabled = true;
-
-      const indiceGanador = elegirIndiceGanador();
-      const anguloPunteroArriba = 1.5 * Math.PI;
-      const centroGajo = indiceGanador * arcoGajo + arcoGajo / 2;
-
-      let anguloDestino = (anguloPunteroArriba - centroGajo) % (2 * Math.PI);
-      if (anguloDestino < 0) anguloDestino += 2 * Math.PI;
-
-      const vueltasExtra = 6 * 2 * Math.PI;
-      const actualNormalizado = ((anguloActual % (2 * Math.PI)) + (2 * Math.PI)) % (2 * Math.PI);
-      let delta = anguloDestino - actualNormalizado;
-      if (delta <= 0) delta += 2 * Math.PI;
-
-      const rotacionTotal = vueltasExtra + delta;
-      const anguloInicial = anguloActual;
-      const duracion = 4800;
-      const inicioTiempo = performance.now();
-      let ultimoGajoSonado = -1;
-
-      function animar(ahora) {
-        const transcurrido = ahora - inicioTiempo;
-        const progreso = Math.min(transcurrido / duracion, 1);
-        const ease = 1 - Math.pow(1 - progreso, 4);
-        anguloActual = anguloInicial + rotacionTotal * ease;
-
-        dibujarRuleta();
-
-        const indiceBajoPuntero = Math.floor(
-          (((anguloPunteroArriba - anguloActual) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) / arcoGajo
-        );
-        if (indiceBajoPuntero !== ultimoGajoSonado) {
-          ultimoGajoSonado = indiceBajoPuntero;
-          sonarTicRuleta();
-          howieAla.classList.add('tick');
-          setTimeout(() => howieAla.classList.remove('tick'), 75);
-        }
-
-        if (progreso < 1) {
-          requestAnimationFrame(animar);
         } else {
-          anguloActual = anguloInicial + rotacionTotal;
-          dibujarRuleta();
-
-          const premioGanado = segmentos[indiceGanador].label;
-          datosCliente.premio = premioGanado;
-
-          // Enviamos la fila completa (datos + estrellas + comentario + premio) a Google Sheets
-          guardarEnGoogleSheets();
-
-          setTimeout(() => {
-            textoPremioGanado.textContent = premioGanado;
-
-            // Calculamos promedio de estrellas para mostrar o no la invitación a Google
-            const promedio = (
-              datosCliente.atencion +
-              datosCliente.comida +
-              datosCliente.tiempo +
-              datosCliente.ambiente +
-              datosCliente.general
-            ) / 5;
-
-            const bloqueGoogle = document.getElementById("bloque-google");
-            const linkGoogle = document.getElementById("link-google-reviews");
-            if (promedio >= 4) {
-              linkGoogle.href = GOOGLE_REVIEW_LINK;
-              bloqueGoogle.classList.remove("seccion-oculta");
-              if (datosCliente.comentario.length > 0) {
-                document.getElementById("aviso-copiado").style.display = "inline";
-              }
-            } else {
-              bloqueGoogle.classList.add("seccion-oculta");
-            }
-
-            modalPremio.classList.add('activo');
-            sonarGanador();
-            lanzarConfetiGanador();
-            girando = false;
-          }, 1000);
+          Swal.fire("¡Listo!", `Ya estás anotado en ${act.Titulo}. Podés ver o cancelar tu reserva en "Mis Reservas".`, "success");
         }
+      }, 1500);
+    }
+
+    /* =========================================================================
+       MIS RESERVAS (CON CANCELACIÓN DEL HUÉSPED)
+       ========================================================================= */
+    function renderMisReservas() {
+      const cont = document.getElementById("lista-mis-reservas");
+      if (!huesped) return;
+      const telLimpio = String(huesped.whatsapp).replace(/\D/g, "");
+
+      const mias = appData.reservas.filter(r =>
+        r.EstadoReserva === "Confirmada" &&
+        String(r.WhatsApp).replace(/\D/g, "") === telLimpio
+      );
+
+      if (mias.length === 0) {
+        cont.innerHTML = `<p style="text-align:center; padding:30px; color:var(--text-muted);">Aún no tenés inscripciones activas.</p>`;
+        return;
       }
 
-      requestAnimationFrame(animar);
+      cont.innerHTML = mias.map(r => {
+        const actObj = appData.cronograma.find(a => a.ID === r.ID_Actividad);
+        let detalleTexto = `${r.CantidadTotal} lugar(es)`;
+        try {
+          const det = JSON.parse(r.DetalleItems || "{}");
+          const keys = Object.keys(det);
+          if (keys.length > 0) detalleTexto = keys.map(k => `${det[k]}x ${k}`).join(", ");
+        } catch (e) {}
+
+        const btnPago = (r.EstadoPago === "Pendiente de pago" && actObj && actObj.LinkPago)
+          ? `<a href="${actObj.LinkPago}" target="_blank" class="btn btn-primary btn-sm" style="text-decoration:none;">💳 Completar Pago</a>`
+          : "";
+
+        return `
+          <div class="act-card">
+            <div class="act-top">
+              <span class="act-hora">${r.Dia} • ${formatearHora(r.Hora)} hs</span>
+              <span class="badge ${r.EstadoPago === 'Pagado' ? 'badge-libre' : 'badge-cupo'}">${r.EstadoPago}</span>
+            </div>
+            <div class="act-titulo">${r.Actividad}</div>
+            <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">Detalle: <strong>${detalleTexto}</strong></p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              ${btnPago}
+              <button class="btn btn-danger btn-sm" onclick="cancelarReserva('${r.ID_Reserva}')">Cancelar reserva</button>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
-    function reiniciarTodo() {
-      limpiarConfeti();
-      location.reload();
+    async function cancelarReserva(idReserva) {
+      const ok = await Swal.fire({
+        title: "¿Cancelar esta reserva?",
+        text: "Los cupos o bicicletas volverán a quedar disponibles para otros huéspedes.",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Sí, liberar cupo",
+        cancelButtonText: "No"
+      });
+      if (!ok.isConfirmed) return;
+
+      Swal.fire({ title: "Liberando cupo...", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      await enviarPost({ action: "cancelar_reserva", idReserva });
+      setTimeout(async () => {
+        await cargarDatos(false);
+        Swal.fire("Cupo liberado", "La reserva fue cancelada correctamente.", "success");
+      }, 1500);
     }
 
-    btnGirar.addEventListener('click', girarRuleta);
-    btnReiniciar.addEventListener('click', reiniciarTodo);
+    /* =========================================================================
+       FOTOS DEL DÍA (CARPETAS DIARIAS GOOGLE DRIVE)
+       ========================================================================= */
+    function renderFotos() {
+      const cont = document.getElementById("lista-fotos");
+      if (!appData.fotos || appData.fotos.length === 0) {
+        cont.innerHTML = `<p style="text-align:center; padding:30px; color:var(--text-muted);">Pronto subiremos las fotos del día.</p>`;
+        return;
+      }
 
-    dibujarRuleta();
+      cont.innerHTML = [...appData.fotos].reverse().map(f => `
+        <div class="act-card" style="border-left-color: var(--hj-orange);">
+          <div class="act-titulo">📁 ${f.FechaTitulo}</div>
+          <p style="font-size:13px; color:var(--text-muted); margin:6px 0 12px 0;">${f.Descripcion}</p>
+          <a href="${f.LinkDrive}" target="_blank" class="btn btn-blue btn-sm" style="text-decoration:none;">Abrir Carpeta y Descargar ↗</a>
+        </div>
+      `).join("");
+    }
+
+    /* =========================================================================
+       PANEL STAFF (PIN, SELECCIÓN MASIVA, ENVÍO GUIADO 1 A 1, EXCEL Y EDICIÓN)
+       ========================================================================= */
+    async function abrirAccesoStaff(btn) {
+      if (staffPinActivo) {
+        navegar("staff", btn);
+        renderStaffPanel();
+        return;
+      }
+
+      const { value: pin } = await Swal.fire({
+        title: "Acceso Equipo Recreación",
+        input: "password",
+        inputPlaceholder: "Ingresá el PIN de Staff",
+        showCancelButton: true,
+        confirmButtonText: "Ingresar"
+      });
+
+      if (!pin) return;
+
+      if (pin === PIN_STAFF_LOCAL) {
+        staffPinActivo = pin;
+        navegar("staff", btn);
+        renderStaffPanel();
+      } else {
+        Swal.fire("PIN incorrecto", "No tenés permisos de Staff.", "error");
+      }
+    }
+
+    function cerrarStaff() {
+      staffPinActivo = null;
+      navegar("cronograma", document.getElementById("nav-btn-cronograma"));
+    }
+
+    function cambiarTabStaff(tab, btn) {
+      document.querySelectorAll(".staff-tab").forEach(b => b.classList.remove("activo"));
+      btn.classList.add("activo");
+      document.getElementById("staff-inscriptos").classList.add("oculto");
+      document.getElementById("staff-editar-crono").classList.add("oculto");
+      document.getElementById("staff-alertas-fotos").classList.add("oculto");
+      document.getElementById("staff-" + tab).classList.remove("oculto");
+    }
+
+    function renderStaffPanel() {
+      const sel = document.getElementById("filtro-act-staff");
+      const valPrevio = sel.value;
+      sel.innerHTML = appData.cronograma.map(a =>
+        `<option value="${a.ID}">${a.Dia} ${formatearHora(a.Hora)} - ${a.Titulo}</option>`
+      ).join("");
+      if (valPrevio) sel.value = valPrevio;
+
+      renderInscriptosStaff();
+      renderCronoStaff();
+
+      document.getElementById("st-alerta-activa").value = appData.alerta.Activa || "NO";
+      document.getElementById("st-alerta-msg").value = appData.alerta.Mensaje || "";
+    }
+
+    function renderInscriptosStaff() {
+      const idAct = document.getElementById("filtro-act-staff").value;
+      const cont = document.getElementById("lista-inscriptos-staff");
+      const lista = appData.reservas.filter(r => r.ID_Actividad === idAct && r.EstadoReserva === "Confirmada");
+
+      document.getElementById("zona-envio-guiado").classList.add("oculto");
+      document.getElementById("chk-seleccionar-todos").checked = true;
+
+      if (lista.length === 0) {
+        cont.innerHTML = `<p style="text-align:center; padding:20px; color:var(--text-muted);">No hay anotados en esta actividad todavía.</p>`;
+        return;
+      }
+
+      cont.innerHTML = lista.map(r => {
+        let infoExtra = `Cantidad: <strong>${r.CantidadTotal}</strong>`;
+        try {
+          const det = JSON.parse(r.DetalleItems || "{}");
+          if (Object.keys(det).length > 0) {
+            infoExtra = Object.keys(det).map(k => `${det[k]}x ${k}`).join(" | ");
+          }
+          const nom = JSON.parse(r.NominaDNI || "[]");
+          if (nom.length > 0) {
+            infoExtra += "<br>" + nom.map(p => `• ${p.nombre} ${p.apellido} (DNI: ${p.dni})`).join("<br>");
+          }
+        } catch (e) {}
+
+        const telWA = String(r.WhatsApp).replace(/\D/g, "");
+        const msjRecordatorio = encodeURIComponent(`¡Hola ${r.NombreTitular}! Te recordamos desde Recreación Howard Johnson tu reserva para "${r.Actividad}" (${r.Dia} a las ${formatearHora(r.Hora)} hs).`);
+        const yaAvisado = avisadosSet.has(r.ID_Reserva);
+
+        return `
+          <div class="act-card">
+            <div class="act-top">
+              <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer;">
+                <input type="checkbox" class="chk-huesped-wa" value="${r.ID_Reserva}" checked onchange="actualizarEstadoSelectAll()">
+                <strong>${r.NombreTitular} (Hab. ${r.Habitacion})</strong>
+              </label>
+              <div>
+                ${yaAvisado ? `<span class="badge badge-libre" style="margin-right:4px;">✔ Avisado</span>` : ""}
+                <span class="badge ${r.EstadoPago === 'Pagado' ? 'badge-libre' : 'badge-cupo'}">${r.EstadoPago}</span>
+              </div>
+            </div>
+            <p style="font-size:12px; color:var(--text-muted); margin:6px 0 10px 26px;">${infoExtra}</p>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; padding-left:26px;">
+              <a href="https://wa.me/549${telWA}?text=${msjRecordatorio}" target="_blank" class="btn btn-success btn-sm" style="text-decoration:none;">💬 Recordatorio</a>
+              ${r.EstadoPago === "Pendiente de pago" ? `<button class="btn btn-blue btn-sm" onclick="confirmarPagoStaff('${r.ID_Reserva}')">✔ Confirmar Pago</button>` : ""}
+              <button class="btn btn-danger btn-sm" onclick="cancelarReserva('${r.ID_Reserva}')">Liberar cupo</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleSeleccionarTodos(marcado) {
+      document.querySelectorAll(".chk-huesped-wa").forEach(chk => {
+        chk.checked = marcado;
+      });
+    }
+
+    function actualizarEstadoSelectAll() {
+      const todos = document.querySelectorAll(".chk-huesped-wa");
+      const marcados = document.querySelectorAll(".chk-huesped-wa:checked");
+      document.getElementById("chk-seleccionar-todos").checked = (todos.length > 0 && todos.length === marcados.length);
+    }
+
+    function iniciarEnvioGuiado() {
+      const texto = document.getElementById("msg-difusion-staff").value.trim();
+      if (!texto) {
+        return Swal.fire("Escribí un mensaje", "Redactá primero el aviso que querés enviar a los huéspedes.", "warning");
+      }
+
+      const idsSeleccionados = Array.from(document.querySelectorAll(".chk-huesped-wa:checked")).map(c => c.value);
+      if (idsSeleccionados.length === 0) {
+        return Swal.fire("Ningún seleccionado", "Marcá al menos un huésped o tocá 'Seleccionar todos'.", "warning");
+      }
+
+      colaEnvioGuiado = appData.reservas.filter(r => idsSeleccionados.includes(r.ID_Reserva));
+      indiceEnvioGuiado = 0;
+
+      const zona = document.getElementById("zona-envio-guiado");
+      zona.classList.remove("oculto");
+      renderPasoEnvioGuiado();
+    }
+
+    function renderPasoEnvioGuiado() {
+      const zona = document.getElementById("zona-envio-guiado");
+      const texto = document.getElementById("msg-difusion-staff").value.trim();
+      const total = colaEnvioGuiado.length;
+
+      if (indiceEnvioGuiado >= total) {
+        zona.innerHTML = `
+          <strong style="color:#065F46; font-size:14px;">🎉 ¡Listo! Ya enviaste el aviso a los ${total} huéspedes seleccionados.</strong>
+        `;
+        return;
+      }
+
+      const actual = colaEnvioGuiado[indiceEnvioGuiado];
+      const telWA = String(actual.WhatsApp).replace(/\D/g, "");
+      const url = `https://wa.me/549${telWA}?text=${encodeURIComponent(`¡Hola ${actual.NombreTitular}! ${texto}`)}`;
+
+      zona.innerHTML = `
+        <div style="font-size:12px; color:#065F46; margin-bottom:8px;">
+          Progreso: <strong>${indiceEnvioGuiado + 1} de ${total}</strong> huéspedes
+        </div>
+        <a href="${url}" target="_blank" class="btn btn-success" style="text-decoration:none; margin-bottom:6px;" onclick="avanzarEnvioGuiado('${actual.ID_Reserva}')">
+          📲 Enviar al ${indiceEnvioGuiado + 1}°: ${actual.NombreTitular} (Hab. ${actual.Habitacion})
+        </a>
+        <button class="btn btn-outline btn-sm" onclick="saltarEnvioGuiado()">Saltar este huésped ➔</button>
+      `;
+    }
+
+    function avanzarEnvioGuiado(idReserva) {
+      avisadosSet.add(idReserva);
+      indiceEnvioGuiado++;
+      setTimeout(() => {
+        renderInscriptosStaff();
+        document.getElementById("zona-envio-guiado").classList.remove("oculto");
+        renderPasoEnvioGuiado();
+      }, 400);
+    }
+
+    function saltarEnvioGuiado() {
+      indiceEnvioGuiado++;
+      renderPasoEnvioGuiado();
+    }
+
+    function exportarGrillaDNI() {
+      const idAct = document.getElementById("filtro-act-staff").value;
+      const act = appData.cronograma.find(a => a.ID === idAct);
+      const lista = appData.reservas.filter(r => r.ID_Actividad === idAct && r.EstadoReserva === "Confirmada");
+
+      let lineas = [`NÓMINA PARTICIPANTES - ${act ? act.Titulo : ''} (${act ? act.Dia + ' ' + formatearHora(act.Hora) : ''})`, "-----------------------------------"];
+      lista.forEach(r => {
+        try {
+          const nom = JSON.parse(r.NominaDNI || "[]");
+          if (nom.length > 0) {
+            nom.forEach(p => lineas.push(`Hab ${r.Habitacion} | ${p.apellido.toUpperCase()}, ${p.nombre} | DNI: ${p.dni}`));
+          } else {
+            lineas.push(`Hab ${r.Habitacion} | ${r.NombreTitular} | Cant: ${r.CantidadTotal}`);
+          }
+        } catch (e) {}
+      });
+
+      const textoFinal = lineas.join("\n");
+      navigator.clipboard.writeText(textoFinal);
+      Swal.fire({
+        title: "Grilla copiada al portapapeles",
+        html: `<pre style="text-align:left; font-size:11px; background:#F8FAFC; padding:10px; border-radius:8px; max-height:220px; overflow:auto;">${textoFinal}</pre>`,
+        icon: "success"
+      });
+    }
+
+    function descargarExcelCSV() {
+      const idAct = document.getElementById("filtro-act-staff").value;
+      const act = appData.cronograma.find(a => a.ID === idAct);
+      const lista = appData.reservas.filter(r => r.ID_Actividad === idAct && r.EstadoReserva === "Confirmada");
+
+      if (lista.length === 0) {
+        return Swal.fire("Sin anotados", "Todavía no hay reservas confirmadas para descargar en esta actividad.", "info");
+      }
+
+      const escaparCSV = (val) => `"${String(val || "").replace(/"/g, '""')}"`;
+      const filas = [];
+
+      filas.push([
+        "Actividad", "Dia", "Horario", "Habitacion",
+        "Apellido", "Nombre", "DNI",
+        "Titular Reserva", "WhatsApp", "Cantidad", "Detalle / Unidades", "Estado Pago"
+      ].map(escaparCSV).join(";"));
+
+      lista.forEach(r => {
+        let detalleStr = "";
+        try {
+          const det = JSON.parse(r.DetalleItems || "{}");
+          const keys = Object.keys(det);
+          if (keys.length > 0) detalleStr = keys.map(k => `${det[k]}x ${k}`).join(" | ");
+        } catch (e) {}
+
+        let nomina = [];
+        try { nomina = JSON.parse(r.NominaDNI || "[]"); } catch (e) {}
+
+        if (nomina.length > 0) {
+          nomina.forEach(p => {
+            filas.push([
+              r.Actividad, r.Dia, formatearHora(r.Hora), r.Habitacion,
+              p.apellido.toUpperCase(), p.nombre, p.dni,
+              r.NombreTitular, r.WhatsApp, 1, detalleStr, r.EstadoPago
+            ].map(escaparCSV).join(";"));
+          });
+        } else {
+          filas.push([
+            r.Actividad, r.Dia, formatearHora(r.Hora), r.Habitacion,
+            "-", r.NombreTitular, "-",
+            r.NombreTitular, r.WhatsApp, r.CantidadTotal, detalleStr, r.EstadoPago
+          ].map(escaparCSV).join(";"));
+        }
+      });
+
+      const contenidoCSV = "\uFEFF" + filas.join("\r\n");
+      const blob = new Blob([contenidoCSV], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+
+      const nombreArchivo = (act ? `${act.Titulo}_${act.Dia}` : "Anotados_Recreacion")
+        .replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ_-]/g, "_");
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", `${nombreArchivo}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      Swal.fire({
+        toast: true,
+        position: "top-end",
+        icon: "success",
+        title: "Archivo Excel (.csv) descargado",
+        showConfirmButton: false,
+        timer: 2000
+      });
+    }
+
+    async function confirmarPagoStaff(idReserva) {
+      Swal.fire({ title: "Confirmando pago...", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      await enviarPost({ action: "confirmar_pago", pin: staffPinActivo, idReserva });
+      setTimeout(async () => {
+        await cargarDatos(false);
+        Swal.fire("Pago confirmado", "", "success");
+      }, 1500);
+    }
+
+    /* =========================================================================
+       EDICIÓN DE CRONOGRAMA, ALERTAS Y FOTOS (STAFF)
+       ========================================================================= */
+    function renderCronoStaff() {
+      const cont = document.getElementById("lista-crono-staff");
+      cont.innerHTML = appData.cronograma.map(a => `
+        <div class="act-card">
+          <div class="act-top">
+            <span class="act-hora">${a.Dia} • ${formatearHora(a.Hora)}</span>
+            <span class="badge ${a.Estado === 'Activa' ? 'badge-libre' : 'badge-lleno'}">${a.Estado}</span>
+          </div>
+          <div class="act-titulo">${a.Titulo}</div>
+          <div style="display:flex; gap:8px; margin-top:8px;">
+            <button class="btn btn-blue btn-sm" onclick="abrirFormActividad('${a.ID}')">✏️ Editar</button>
+            <button class="btn btn-danger btn-sm" onclick="eliminarActividadStaff('${a.ID}')">🗑️ Borrar</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleCamposTipoAct() {
+      const tipo = document.getElementById("edit-tipo").value;
+      document.getElementById("box-edit-cupo").classList.toggle("oculto", tipo !== "simple" && tipo !== "nomina");
+      document.getElementById("box-edit-items").classList.toggle("oculto", tipo !== "inventario");
+    }
+
+    function toggleCamposPagoAct() {
+      const paga = document.getElementById("edit-paga").value;
+      document.getElementById("box-edit-pago").classList.toggle("oculto", paga !== "SI");
+    }
+
+    function abrirFormActividad(idAct) {
+      const act = idAct ? appData.cronograma.find(a => a.ID === idAct) : null;
+      document.getElementById("form-act-titulo-modal").innerText = act ? "Editar Actividad" : "Nueva Actividad";
+      document.getElementById("edit-id").value = act ? act.ID : "";
+      document.getElementById("edit-dia").value = act ? act.Dia : "Lunes";
+      document.getElementById("edit-hora").value = act ? formatearHora(act.Hora) : "10:00";
+      document.getElementById("edit-titulo").value = act ? act.Titulo : "";
+      document.getElementById("edit-lugar").value = act ? act.Lugar : "";
+      document.getElementById("edit-edad").value = act ? act.Edad : "Familiar";
+      document.getElementById("edit-desc").value = act ? act.Descripcion : "";
+      document.getElementById("edit-tipo").value = act ? act.TipoCupo : "libre";
+      document.getElementById("edit-cupo").value = act ? act.CupoTotal : 15;
+      document.getElementById("edit-paga").value = act ? act.Paga : "NO";
+      document.getElementById("edit-estado").value = act ? act.Estado : "Activa";
+      document.getElementById("edit-precio").value = act ? act.Precio : "";
+      document.getElementById("edit-link-pago").value = act ? act.LinkPago : "";
+
+      if (act && act.TipoCupo === "inventario") {
+        try {
+          const arr = JSON.parse(act.ItemsJSON || "[]");
+          document.getElementById("edit-items-texto").value = arr.map(i => `${i.nombre}:${i.total}`).join(", ");
+        } catch (e) {}
+      } else {
+        document.getElementById("edit-items-texto").value = "";
+      }
+
+      toggleCamposTipoAct();
+      toggleCamposPagoAct();
+      history.pushState({ modal: true }, "");
+      document.getElementById("modal-form-act").classList.add("abierto");
+    }
+
+    async function guardarActividadStaff() {
+      const tipo = document.getElementById("edit-tipo").value;
+      let itemsJSON = "[]";
+      let cupoTotal = Number(document.getElementById("edit-cupo").value) || 0;
+
+      if (tipo === "inventario") {
+        const raw = document.getElementById("edit-items-texto").value;
+        const arr = raw.split(",").map(par => {
+          const [nom, cant] = par.split(":");
+          return { nombre: (nom || "").trim(), total: Number(cant) || 0 };
+        }).filter(x => x.nombre && x.total > 0);
+        itemsJSON = JSON.stringify(arr);
+        cupoTotal = arr.reduce((a, b) => a + b.total, 0);
+      }
+
+      const actividad = {
+        ID: document.getElementById("edit-id").value,
+        Dia: document.getElementById("edit-dia").value,
+        Hora: document.getElementById("edit-hora").value,
+        Titulo: document.getElementById("edit-titulo").value.trim(),
+        Lugar: document.getElementById("edit-lugar").value.trim(),
+        Edad: document.getElementById("edit-edad").value.trim(),
+        Descripcion: document.getElementById("edit-desc").value.trim(),
+        TipoCupo: tipo,
+        CupoTotal: cupoTotal,
+        ItemsJSON: itemsJSON,
+        Paga: document.getElementById("edit-paga").value,
+        Precio: document.getElementById("edit-precio").value.trim(),
+        LinkPago: document.getElementById("edit-link-pago").value.trim(),
+        Estado: document.getElementById("edit-estado").value
+      };
+
+      if (!actividad.Titulo) return Swal.fire("Falta título", "Ingresá el nombre de la actividad.", "warning");
+
+      Swal.fire({ title: "Guardando actividad...", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      await enviarPost({ action: "guardar_actividad", pin: staffPinActivo, actividad });
+      cerrarModalConHistorial();
+      setTimeout(async () => {
+        await cargarDatos(false);
+        Swal.fire("Guardado", "El cronograma fue actualizado.", "success");
+      }, 1500);
+    }
+
+    async function eliminarActividadStaff(idActividad) {
+      const ok = await Swal.fire({ title: "¿Eliminar actividad?", icon: "warning", showCancelButton: true, confirmButtonText: "Eliminar" });
+      if (!ok.isConfirmed) return;
+      Swal.fire({ title: "Eliminando...", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      await enviarPost({ action: "eliminar_actividad", pin: staffPinActivo, idActividad });
+      setTimeout(async () => {
+        await cargarDatos(false);
+        Swal.close();
+      }, 1500);
+    }
+
+    async function guardarAlertaStaff() {
+      const activa = document.getElementById("st-alerta-activa").value;
+      const mensaje = document.getElementById("st-alerta-msg").value.trim();
+      Swal.fire({ title: "Actualizando alerta...", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      await enviarPost({ action: "guardar_alerta", pin: staffPinActivo, activa, mensaje });
+      sessionStorage.removeItem("hj_alerta_vista");
+      setTimeout(async () => {
+        await cargarDatos(false);
+        Swal.fire("Alerta actualizada", "", "success");
+      }, 1500);
+    }
+
+    async function agregarFotoStaff() {
+      const fechaTitulo = document.getElementById("st-foto-titulo").value.trim();
+      const descripcion = document.getElementById("st-foto-desc").value.trim();
+      const linkDrive = document.getElementById("st-foto-link").value.trim();
+      if (!fechaTitulo || !linkDrive) return Swal.fire("Faltan datos", "Completá el título y el link de Google Drive.", "warning");
+
+      Swal.fire({ title: "Publicando carpeta...", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      await enviarPost({ action: "agregar_foto", pin: staffPinActivo, fechaTitulo, descripcion, linkDrive });
+      document.getElementById("st-foto-titulo").value = "";
+      document.getElementById("st-foto-desc").value = "";
+      document.getElementById("st-foto-link").value = "";
+      setTimeout(async () => {
+        await cargarDatos(false);
+        Swal.fire("Carpeta publicada", "Los huéspedes ya pueden verla en la pestaña Fotos.", "success");
+      }, 1500);
+    }
   </script>
 </body>
 </html>
